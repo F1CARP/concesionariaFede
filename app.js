@@ -18,13 +18,13 @@ const autos = [
     ]
   },
   {
-    marca: "Toyota",
+    marca: "Ferrary",
     modelo: "Corolla XEI",
-    anio: 2022,
-    kilometros: "38.000 km",
+    anio: 2027,
+    kilometros: "0 km",
     combustible: "Nafta",
     transmision: "Automática CVT",
-    color: "Blanco Perlado",
+    color: "rojo y blanco",
     descripcion: "Excelente estado, único dueño. Todos los servicios oficiales realizados en tiempo y forma. Cubiertas al 80%, listo para transferir.",
     fotos: [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaLKnDk6RLPQHSPBNdCYq2O7083n9e_mUu98fx1ENsNQ&s=10",
