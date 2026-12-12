@@ -46,7 +46,6 @@ function mostrarCatalogo(lista) {
       </div>
     `;
 
-    //aca borre para no mostrar precio tarjet...
     contenedorCatalogo.appendChild(tarjeta);
   });
 }
