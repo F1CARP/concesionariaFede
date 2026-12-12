@@ -1,6 +1,7 @@
 // =========================================================================
 // ZONA DE DATOS: ACÁ AGREGÁS, MODIFICÁS O BORRÁS TUS AUTOS
 // =========================================================================
+// =========================================================================
 const autos = [
   {
     marca: "Toyota",
@@ -30,8 +31,10 @@ const autos = [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaLKnDk6RLPQHSPBNdCYq2O7083n9e_mUu98fx1ENsNQ&s=10",
       "https://http2.mlstatic.com/D_NQ_NP_870953-MLA121474860929_112026-O.webp",
       "https://http2.mlstatic.com/D_NQ_NP_963442-MLA121474801489_112026-O.webp"
-];
+    ]
   }
+];
+
 // =========================================================================
 
 const contenedorCatalogo = document.getElementById("catalogo");
