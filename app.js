@@ -6,7 +6,6 @@ const autos = [
     marca: "Toyota",
     modelo: "Corolla XEI",
     anio: 2022,
-    precio: "$ 24.500.000",
     kilometros: "38.000 km",
     combustible: "Nafta",
     transmision: "Automática CVT",
