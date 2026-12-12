@@ -37,6 +37,15 @@ function mostrarCatalogo(lista) {
     const tarjeta = document.createElement("div");
     tarjeta.className = "tarjeta-auto";
     tarjeta.onclick = () => abrirDetalle(indiceReal);
+        tarjeta.innerHTML = `
+      <img src="${auto.fotos[0]}" alt="${auto.marca} ${auto.modelo}">
+      <div class="tarjeta-info">
+        <h3>${auto.marca} ${auto.modelo}</h3>
+        <div class="subtitulo">${auto.anio} • ${auto.kilometros} • ${auto.combustible}</div>
+        <!-- //aca borre el precio :<div class="precio">${auto.precio}</div> -->
+      </div>
+    `;
+
     //aca borre para no mostrar precio tarjet...
     contenedorCatalogo.appendChild(tarjeta);
   });
