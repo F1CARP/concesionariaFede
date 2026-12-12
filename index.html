@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concesionaria - Catálogo de Autos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header>
+    <h1>Mi Concesionaria</h1>
+    <div class="buscador-contenedor">
+      <input type="text" id="buscador" placeholder="Buscar por marca, modelo, año, color o combustible...">
+    </div>
+  </header>
+
+  <main>
+    <!-- Pantalla 1: Catálogo de autos -->
+    <div id="catalogo" class="grilla-autos"></div>
+
+    <!-- Pantalla 2: Detalle del auto seleccionado -->
+    <div id="vista-detalle">
+      <button class="btn-volver" onclick="cerrarDetalle()">← Volver al catálogo</button>
+      <div class="detalle-contenido">
+        <div class="columna-fotos">
+          <img id="detalle-foto-grande" class="foto-principal" src="" alt="Foto del auto">
+          <div id="detalle-miniaturas" class="miniaturas"></div>
+        </div>
+        <div class="columna-datos">
+          <h2 id="detalle-titulo"></h2>
+          <div id="detalle-precio" class="detalle-precio"></div>
+          <ul class="lista-specs" id="detalle-specs"></ul>
+          <h3>Descripción</h3>
+          <p id="detalle-descripcion" class="descripcion-texto"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
