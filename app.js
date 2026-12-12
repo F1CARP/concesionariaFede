@@ -13,8 +13,8 @@ const autos = [
     descripcion: "Excelente estado, único dueño. Todos los servicios oficiales realizados en tiempo y forma. Cubiertas al 80%, listo para transferir.",
     fotos: [
       "https://http2.mlstatic.com/D_NQ_NP_955732-MLA110954797145_042026-O.webp",
-      "https://mlstatic.com",
-      "https://mlstatic.com"
+      "https://http2.mlstatic.com/D_NQ_NP_688397-MLA121368255575_112026-O.webp",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT37acjPSmx74eHLB1Q-1FXXQz8IalBC88cmwZKp7RyENQaZI3vw9iRXK4&s=10"
     ]
   },
   {
