@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* Barra superior y buscador */
+header {
+  background-color: #1a252f;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 15px 0;
+  font-size: 26px;
+}
+
+.buscador-contenedor {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+#buscador {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+}
+
+/* Grilla principal de autos */
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.grilla-autos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta-auto {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-auto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.tarjeta-auto img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.tarjeta-info {
+  padding: 15px;
+}
+
+.tarjeta-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 20px;
+  color: #1a252f;
+}
+
+.tarjeta-info .subtitulo {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.tarjeta-info .precio {
+  font-size: 20px;
+  font-weight: bold;
+  color: #27ae60;
+}
+
+/* Vista detallada (Izquierda: Fotos | Derecha: Datos) */
+#vista-detalle {
+  display: none;
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-volver {
+  background: #1a252f;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.btn-volver:hover {
+  background: #2c3e50;
+}
+
+.detalle-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Columna Izquierda: Galería de fotos */
+.columna-fotos {
+  flex: 1 1 55%;
+  min-width: 300px;
+}
+
+.foto-principal {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.miniaturas {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.miniaturas img {
+  width: 85px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.7;
+}
+
+.miniaturas img:hover,
+.miniaturas img.activa {
+  border-color: #1a252f;
+  opacity: 1;
+}
+
+/* Columna Derecha: Datos del auto */
+.columna-datos {
+  flex: 1 1 38%;
+  min-width: 280px;
+}
+
+.columna-datos h2 {
+  margin-top: 0;
+  font-size: 28px;
+  color: #1a252f;
+}
+
+.detalle-precio {
+  font-size: 26px;
+  font-weight: bold;
+  color: #27ae60;
+  margin: 10px 0 20px 0;
+}
+
+.lista-specs {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  border-top: 1px solid #eee;
+}
+
+.lista-specs li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+}
+
+.lista-specs li span:first-child {
+  font-weight: bold;
+  color: #555;
+}
+
+.descripcion-texto {
+  line-height: 1.6;
+  color: #444;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.sin-resultados {
+  text-align: center;
+  font-size: 18px;
+  color: #777;
+  grid-column: 1 / -1;
+  padding: 40px;
+}
