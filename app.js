@@ -37,15 +37,7 @@ function mostrarCatalogo(lista) {
     const tarjeta = document.createElement("div");
     tarjeta.className = "tarjeta-auto";
     tarjeta.onclick = () => abrirDetalle(indiceReal);
-
-    tarjeta.innerHTML = `
-      <img src="${auto.fotos[0]}" alt="${auto.marca} ${auto.modelo}">
-      <div class="tarjeta-info">
-        <h3>${auto.marca} ${auto.modelo}</h3>
-        <div class="subtitulo">${auto.anio} • ${auto.kilometros} • ${auto.combustible}</div>
-        <div class="precio">${auto.precio}</div>
-      </div>
-    `;
+    //aca borre para no mostrar precio tarjet...
     contenedorCatalogo.appendChild(tarjeta);
   });
 }
@@ -54,9 +46,9 @@ function mostrarCatalogo(lista) {
 function abrirDetalle(indice) {
   const auto = autos[indice];
   document.getElementById("detalle-titulo").textContent = `${auto.marca} ${auto.modelo} (${auto.anio})`;
-  document.getElementById("detalle-precio").textContent = auto.precio;
+  //aca borre lo del precio que era: document.getElementById("detalle-precio").textContent = auto.precio;  <--- BORRÁ ESTA LÍNEA
   document.getElementById("detalle-descripcion").textContent = auto.descripcion;
-
+  
   // Cargar especificaciones
   document.getElementById("detalle-specs").innerHTML = `
     <li><span>Año:</span> <span>${auto.anio}</span></li>
