@@ -1,7 +1,6 @@
 // =========================================================================
 // ZONA DE DATOS: ACÁ AGREGÁS, MODIFICÁS O BORRÁS TUS AUTOS
 // =========================================================================
-// =========================================================================
 const autos = [
   {
     marca: "Toyota",
@@ -13,9 +12,9 @@ const autos = [
     color: "Blanco Perlado",
     descripcion: "Excelente estado, único dueño. Todos los servicios oficiales realizados en tiempo y forma. Cubiertas al 80%, listo para transferir.",
     fotos: [
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaLKnDk6RLPQHSPBNdCYq2O7083n9e_mUu98fx1ENsNQ&s=10",
-      "https://http2.mlstatic.com/D_NQ_NP_870953-MLA121474860929_112026-O.webp",
-      "https://http2.mlstatic.com/D_NQ_NP_963442-MLA121474801489_112026-O.webp"
+      "https://gstatic.com",
+      "https://mlstatic.com",
+      "https://mlstatic.com"
     ]
   },
   {
@@ -28,13 +27,12 @@ const autos = [
     color: "rojo y blanco",
     descripcion: "Excelente estado, único dueño. Todos los servicios oficiales realizados en tiempo y forma. Cubiertas al 80%, listo para transferir.",
     fotos: [
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaLKnDk6RLPQHSPBNdCYq2O7083n9e_mUu98fx1ENsNQ&s=10",
-      "https://http2.mlstatic.com/D_NQ_NP_870953-MLA121474860929_112026-O.webp",
-      "https://http2.mlstatic.com/D_NQ_NP_963442-MLA121474801489_112026-O.webp"
+      "https://gstatic.com",
+      "https://mlstatic.com",
+      "https://mlstatic.com"
     ]
   }
 ];
-
 // =========================================================================
 
 const contenedorCatalogo = document.getElementById("catalogo");
@@ -54,15 +52,14 @@ function mostrarCatalogo(lista) {
     const tarjeta = document.createElement("div");
     tarjeta.className = "tarjeta-auto";
     tarjeta.onclick = () => abrirDetalle(indiceReal);
-        tarjeta.innerHTML = `
+
+    tarjeta.innerHTML = `
       <img src="${auto.fotos[0]}" alt="${auto.marca} ${auto.modelo}">
       <div class="tarjeta-info">
         <h3>${auto.marca} ${auto.modelo}</h3>
         <div class="subtitulo">${auto.anio} • ${auto.kilometros} • ${auto.combustible}</div>
-        <!-- //aca borre el precio :<div class="precio">${auto.precio}</div> -->
       </div>
     `;
-
     contenedorCatalogo.appendChild(tarjeta);
   });
 }
@@ -71,9 +68,8 @@ function mostrarCatalogo(lista) {
 function abrirDetalle(indice) {
   const auto = autos[indice];
   document.getElementById("detalle-titulo").textContent = `${auto.marca} ${auto.modelo} (${auto.anio})`;
-  //aca borre lo del precio que era: document.getElementById("detalle-precio").textContent = auto.precio;  <--- BORRÁ ESTA LÍNEA
   document.getElementById("detalle-descripcion").textContent = auto.descripcion;
-  
+
   // Cargar especificaciones
   document.getElementById("detalle-specs").innerHTML = `
     <li><span>Año:</span> <span>${auto.anio}</span></li>
