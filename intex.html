@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autos del Valle — Concesionaria</title>
+<style>
+  :root{
+    --bg:#f1f5f9; --card:#fff; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --accent:#dc2626; --accent2:#b91c1c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  button{font:inherit}
+  /* ---------- Header ---------- */
+  header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:18px 24px}
+  .head-in{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;gap:12px;align-items:center}
+  .logo svg{width:44px;height:44px;flex:none}
+  .logo h1{font-size:20px;margin:0;letter-spacing:1px}
+  .logo p{margin:2px 0 0;font-size:12px;color:#94a3b8}
+  .head-contact{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:#cbd5e1}
+  .head-contact b{color:#f59e0b;font-size:15px}
+  .container{max-width:1200px;margin:0 auto;padding:22px 24px 40px}
+  /* ---------- Filtros ---------- */
+  .filters{position:sticky;top:0;z-index:50;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+  .search{position:relative;flex:1 1 230px;min-width:210px}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:#94a3b8;fill:none;stroke-width:2}
+  .search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;font:inherit;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .filters select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;outline:none}
+  .filters select:focus{border-color:var(--accent)}
+  .pricectl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .pricectl input[type=range]{accent-color:var(--accent);width:130px}
+  .pricectl output{min-width:86px;font-weight:600;color:var(--ink)}
+  #clearBtn{padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;color:var(--muted)}
+  #clearBtn:hover{border-color:var(--accent);color:var(--accent)}
+  .count{font-size:13px;color:var(--muted);margin:14px 2px}
+  /* ---------- Grilla de autos ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(15,23,42,.12);border-color:#cbd5e1}
+  .card-img{position:relative;background:linear-gradient(135deg,#f8fafc,#e2e8f0);padding:12px 8px 0}
+  .card-img svg{width:100%;height:auto;display:block}
+  .badge{position:absolute;top:10px;left:10px;background:#0f172a;color:#fff;font-size:11px;padding:4px 10px;border-radius:999px;letter-spacing:.4px}
+  .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card-body h3{margin:0;font-size:16px}
+  .year{color:var(--muted);font-weight:500;font-size:13px}
+  .meta{font-size:12.5px;color:var(--muted)}
+  .card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+  .prc{font-weight:700;font-size:17px}
+  .link{color:var(--accent);font-size:13px;font-weight:600}
+  .empty{text-align:center;padding:60px 20px;color:var(--muted)}
+  .empty h3{color:var(--ink);margin:10px 0 6px}
+  .empty button{margin-top:14px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .empty button:hover{border-color:var(--accent);color:var(--accent)}
+  /* ---------- Detalle ---------- */
+  #backBtn{margin:2px 0 18px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--muted)}
+  #backBtn:hover{border-color:var(--accent);color:var(--accent)}
+  .detail{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start}
+  .main-img{border-radius:18px;border:1px solid var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:20px}
+  .main-img svg{width:100%;height:100%;max-height:100%}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  .thumb{border:2px solid var(--line);border-radius:12px;background:linear-gradient(135deg,#f8fafc,#e2e8f0);padding:6px 4px 4px;cursor:pointer}
+  .thumb.active{border-color:var(--accent)}
+  .thumb svg{width:100%;height:auto;display:block}
+  .thumb span{display:block;font-size:10.5px;color:var(--muted);text-align:center;margin-top:2px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .pill{background:#f1f5f9;border:1px solid var(--line);color:var(--muted);font-size:12px;padding:4px 12px;border-radius:999px}
+  .pill-a{background:#fee2e2;border-color:#fecaca;color:var(--accent2);font-weight:600}
+  .info h1{margin:0 0 6px;font-size:28px}
+  .big-price{font-size:30px;font-weight:800}
+  .fin{font-size:13px;color:var(--muted);margin-top:2px}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .quick div{font-size:11.5px;color:var(--muted)}
+  .quick b{display:block;font-size:13.5px;color:var(--ink);margin-top:3px}
+  .desc{color:#334155;line-height:1.65;font-size:14.5px;margin:0}
+  .info h4{margin:22px 0 10px;font-size:15px}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+  .spec{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px;font-size:13.5px}
+  .spec span{color:var(--muted)}
+  .spec b{font-weight:600;text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:#f1f5f9;border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:12.5px}
+  .cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+  .btn{padding:13px 22px;border-radius:12px;font-weight:600;cursor:pointer;border:none}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .note{font-size:11.5px;color:#94a3b8;margin-top:12px}
+  footer{margin-top:40px;background:#0f172a;color:#94a3b8;padding:26px 24px;font-size:13px;text-align:center;line-height:1.7}
+  #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;
+    padding:12px 20px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:100;max-width:90vw}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:900px){
+    .detail{grid-template-columns:1fr}
+    .quick{grid-template-columns:repeat(2,1fr)}
+    .head-contact{align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#f59e0b" stroke-width="4"/><circle cx="24" cy="24" r="5.5" fill="#f59e0b"/><path d="M24 30 L24 43 M18.5 22.5 L6 19 M29.5 22.5 L42 19" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+      <div>
+        <h1>AUTOS DEL VALLE</h1>
+        <p>Concesionaria · Usados certificados</p>
+      </div>
+    </div>
+    <div class="head-contact"><b>(011) 4555-0199</b><span>Lun a Sáb · 9 a 19 h</span></div>
+  </div>
+</header>
+<div class="container">
+  <!-- ============ CATÁLOGO ============ -->
+  <section id="catalogo">
+    <div class="filters">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="text" placeholder="Buscar por marca, modelo o palabra clave...">
+      </div>
+      <select id="fMarca"><option value="">Todas las marcas</option></select>
+      <select id="fTipo"><option value="">Todos los tipos</option></select>
+      <select id="fAnio"><option value="">Todos los años</option></select>
+      <select id="fComb"><option value="">Toda combustión</option></select>
+      <div class="pricectl">
+        <label for="fPrecio">Precio máx.</label>
+        <input type="range" id="fPrecio" min="10000" max="70000" step="1000" value="70000">
+        <output id="precioOut">Sin límite</output>
+      </div>
+      <select id="fOrden">
+        <option value="rel">Orden: relevancia</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+        <option value="anio-desc">Año: más nuevos</option>
+        <option value="km-asc">Kilometraje: menor</option>
+      </select>
+      <button id="clearBtn">Limpiar filtros</button>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <div style="font-size:44px">🔍</div>
+      <h3>No encontramos vehículos con esos filtros</h3>
+      <p>Probá ampliar el precio o quitar algún filtro.</p>
+      <button onclick="limpiar()">Limpiar filtros</button>
+    </div>
+  </section>
+  <!-- ============ DETALLE ============ -->
+  <section id="detalle" hidden>
+    <button id="backBtn" onclick="volver()">← Volver al catálogo</button>
+    <div class="detail">
+      <div class="gallery">
+        <div class="main-img" id="mainImg"></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div class="info" id="carInfo"></div>
+    </div>
+  </section>
+</div>
+<footer>
+  <b style="color:#e2e8f0">AUTOS DEL VALLE</b> · Av. Principal 1234 · (011) 4555-0199<br>
+  Todos nuestros vehículos cuentan con inspección de 120 puntos y garantía de 12 meses. Fotos ilustrativas.
+</footer>
+<div id="toast"></div>
+<script>
+/* ================= DATOS ================= */
+const CARS = [
+  {id:1, marca:"Toyota", modelo:"Corolla", anio:2022, precio:22900, km:28500, tipo:"Sedán", combustible:"Gasolina",
+   trans:"Automática CVT", traccion:"Delantera", color:"#3b82f6", nombreColor:"Azul eléctrico",
+   motor:"2.0L 4 cilindros", potencia:"170 hp", torque:"205 Nm", acel:"9.2 s", consumo:"6.4 L/100km",
+   puertas:4, pasajeros:5, maletero:"470 L",
+   desc:"Sedán compacto reconocido por su fiabilidad y bajo costo de mantenimiento. Ideal para uso diario y viajes largos, con equipamiento de seguridad completo y un consumo muy eficiente.",
+   equip:["Cámara de reversa","Apple CarPlay / Android Auto","Control de crucero adaptativo","Sensores delanteros y traseros","Faros LED automáticos","Aire acondicionado digital"]},
+  {id:2, marca:"Honda", modelo:"Civic", anio:2023, precio:26500, km:12300, tipo:"Sedán", combustible:"Gasolina",
+   trans:"Automática CVT", traccion:"Delantera", color:"#6b7280", nombreColor:"Gris cemento",
+   motor:"1.5L Turbo", potencia:"180 hp", torque:"240 Nm", acel:"8.0 s", consumo:"6.9 L/100km",
+   puertas:4, pasajeros:5, maletero:"419 L",
+   desc:"La última generación del Civic combina un diseño deportivo con tecnología de punta: pantalla táctil de 9 pulgadas, Honda Sensing de serie y un interior que parece de categoría superior.",
+   equip:["Honda Sensing (frenado automático)","Pantalla táctil de 9 pulgadas","Sunroof eléctrico","Asientos calefaccionados","Cámara multiángulo","Arranque sin llave"]},
+  {id:3, marca:"Mazda", modelo:"3", anio:2021, precio:21400, km:34000, tipo:"Sedán", combustible:"Gasolina",
+   trans:"Automática 6ª", traccion:"Delantera", color:"#dc2626", nombreColor:"Rojo alma",
+   motor:"2.5L 4 cilindros", potencia:"186 hp", torque:"252 Nm", acel:"8.0 s", consumo:"7.2 L/100km",
+   puertas:4, pasajeros:5, maletero:"408 L",
+   desc:"Diseño elegante y manejo premium a un precio accesible. Su motor 2.5L entrega 186 hp con un andar silencioso y acabados que rivalizan con marcas de lujo.",
+   equip:["Audio Bose 12 parlantes","Head-up display","Frenado automático de emergencia","Tapizados de cuero","Sensores 360°","Luces adaptativas"]},
+  {id:4, marca:"Nissan", modelo:"Versa", anio:2021, precio:16800, km:41000, tipo:"Sedán", combustible:"Gasolina",
+   trans:"Manual 5ª", traccion:"Delantera", color:"#e5e7eb", nombreColor:"Blanco perlado",
+   motor:"1.6L 4 cilindros", potencia:"122 hp", torque:"155 Nm", acel:"10.5 s", consumo:"6.2 L/100km",
+   puertas:4, pasajeros:5, maletero:"466 L",
+   desc:"El sedán más económico del catálogo. Perfecto como primer auto o para uso urbano: bajo consumo, repuestos accesibles y mecánica sencilla de mantener.",
+   equip:["Cámara de reversa","Bluetooth con manos libres","Control de crucero","Aire acondicionado","Doble airbag frontal","ABS + EBD"]},
+  {id:5, marca:"BMW", modelo:"Serie 3 330i", anio:2022, precio:44800, km:18700, tipo:"Sedán", combustible:"Gasolina",
+   trans:"Automática 8ª", traccion:"Trasera", color:"#1e3a8a", nombreColor:"Azul portimao",
+   motor:"2.0L Turbo", potencia:"255 hp", torque:"400 Nm", acel:"5.6 s", consumo:"6.8 L/100km",
+   puertas:4, pasajeros:5, maletero:"480 L",
+   desc:"Sedán ejecutivo con el equilibrio perfecto entre confort y deportividad. Motor 2.0 turbo de 255 hp, interior con terminaciones en cuero y tecnología BMW Live Cockpit.",
+   equip:["Live Cockpit Professional","Asientos deportivos de cuero","Head-up display","Sensores de estacionamiento + cámara","Suspensión adaptativa","Llantas de 18 pulgadas"]},
+  {id:6, marca:"Ford", modelo:"Mustang GT", anio:2020, precio:42300, km:26800, tipo:"Deportivo", combustible:"Gasolina",
+   trans:"Manual 6ª", traccion:"Trasera", color:"#f97316", nombreColor:"Naranja explosivo",
+   motor:"5.0L V8 Coyote", potencia:"450 hp", torque:"529 Nm", acel:"4.5 s", consumo:"12.4 L/100km",
+   puertas:2, pasajeros:4, maletero:"382 L",
+   desc:"Leyenda americana con motor V8 de 5.0L y 450 hp. Cambio manual de 6 velocidades, escape deportivo y un sonido que no pasa desapercibido.",
+   equip:["Escape deportivo activo","Modos de manejo Drive Modes","Cámara trasera","Asientos deportivos","Luces LED de firma","Control de lanzamiento"]},
+  {id:7, marca:"Chevrolet", modelo:"Tahoe", anio:2023, precio:58900, km:15200, tipo:"SUV", combustible:"Gasolina",
+   trans:"Automática 10ª", traccion:"4x4", color:"#1f2937", nombreColor:"Negro ónix",
+   motor:"5.3L V8 EcoTec3", potencia:"355 hp", torque:"519 Nm", acel:"7.0 s", consumo:"13.6 L/100km",
+   puertas:4, pasajeros:7, maletero:"722 L",
+   desc:"SUV full-size de 7 plazas, ideal para familias grandes y viajes largos. Motor V8 de 5.3L, enorme capacidad de carga y tercera fila real para adultos.",
+   equip:["7 plazas con 3ª fila","Sunroof panorámico","Asientos ventilados","Chevy Safety Assist","Trailer Package","Pantalla de 10.2 pulgadas"]},
+  {id:8, marca:"Toyota", modelo:"RAV4 Hybrid", anio:2022, precio:31900, km:22000, tipo:"SUV", combustible:"Híbrido",
+   trans:"e-CVT", traccion:"Integral (AWD-i)", color:"#0ea5e9", nombreColor:"Azul hidro",
+   motor:"2.5L Híbrido", potencia:"219 hp", torque:"221 Nm", acel:"8.1 s", consumo:"5.8 L/100km",
+   puertas:5, pasajeros:5, maletero:"580 L",
+   desc:"SUV híbrida líder en ventas: 219 hp combinados con un consumo de apenas 5.8 L/100km. Tracción integral electrónica y Toyota Safety Sense de serie.",
+   equip:["Toyota Safety Sense 2.0","AWD-i electrónico","CarPlay / Android Auto","Cámara panorámica","Techo solar","Barras de techo"]},
+  {id:9, marca:"Jeep", modelo:"Wrangler Unlimited", anio:2022, precio:49200, km:19500, tipo:"SUV", combustible:"Gasolina",
+   trans:"Automática 8ª", traccion:"4x4 conectable", color:"#4d7c0f", nombreColor:"Verde jungla",
+   motor:"3.6L V6 Pentastar", potencia:"285 hp", torque:"353 Nm", acel:"8.1 s", consumo:"11.8 L/100km",
+   puertas:5, pasajeros:5, maletero:"549 L",
+   desc:"El 4x4 más icónico. Techo y puertas removibles, ejes rígidos y capacidad off-road legendaria para llevarlo donde ningún otro SUV se anima.",
+   equip:["Techo rígido y blando","Tracción 4x4 Rock-Trac","Cámara frontal Off-Road","Crucero adaptativo","Apple CarPlay","Gancho de remolque"]},
+  {id:10, marca:"Ford", modelo:"Ranger", anio:2021, precio:34500, km:45000, tipo:"Pickup", combustible:"Diésel",
+   trans:"Automática 6ª", traccion:"4x4 con reductora", color:"#64748b", nombreColor:"Gris magnesio",
+   motor:"3.2L 5 cilindros Diésel", potencia:"200 hp", torque:"470 Nm", acel:"11.0 s", consumo:"8.9 L/100km",
+   puertas:4, pasajeros:5, maletero:"Caja 1.000 kg",
+   desc:"Pickup mediana diésel 4x4 lista para trabajo y aventura. Motor 3.2 de 200 hp, capacidad de remolque de 3.500 kg y doble cabina para cinco ocupantes.",
+   equip:["4x4 con reductora","Cámara de reversa + sensores","Control de descenso","Bluetooth y USB","Barra antivuelco","Enganche 3.500 kg"]},
+  {id:11, marca:"Volkswagen", modelo:"Amarok", anio:2019, precio:27800, km:68000, tipo:"Pickup", combustible:"Diésel",
+   trans:"Manual 6ª", traccion:"4x4 conectable", color:"#334155", nombreColor:"Gris indio",
+   motor:"2.0L BiTDI Diésel", potencia:"180 hp", torque:"420 Nm", acel:"11.1 s", consumo:"8.6 L/100km",
+   puertas:4, pasajeros:5, maletero:"Caja 1.000 kg",
+   desc:"Pickup alemana con motor 2.0 biturbo diésel de 180 hp y caja manual. Confort de berlina en terreno difícil, con tracción 4x4 conectable y una caja útil lista para trabajo exigente.",
+   equip:["4x4 conectable","Caja con barras antideslizantes","Sensores de estacionamiento","Control de crucero","Climatizador bizona","Radio con Bluetooth"]},
+  {id:12, marca:"Volkswagen", modelo:"Golf", anio:2020, precio:18700, km:52300, tipo:"Hatchback", combustible:"Gasolina",
+   trans:"Manual 6ª", traccion:"Delantera", color:"#f59e0b", nombreColor:"Amarillo turmalina",
+   motor:"1.4L TSI Turbo", potencia:"150 hp", torque:"250 Nm", acel:"8.4 s", consumo:"5.9 L/100km",
+   puertas:5, pasajeros:5, maletero:"380 L",
+   desc:"El hatchback de referencia europea. Motor 1.4 TSI de 150 hp, ágil en ciudad y estable en ruta, con un interior sobrio y bien terminado.",
+   equip:["App-Connect (CarPlay / Android Auto)","Sensores frontales y traseros","Control de crucero ACC","Faros LED","Climatizador automático","Llantas de aleación 16 pulgadas"]},
+  {id:13, marca:"Chevrolet", modelo:"Spark", anio:2018, precio:9900, km:74000, tipo:"Hatchback", combustible:"Gasolina",
+   trans:"Manual 5ª", traccion:"Delantera", color:"#84cc16", nombreColor:"Verde lima",
+   motor:"1.4L 4 cilindros", potencia:"98 hp", torque:"128 Nm", acel:"12.6 s", consumo:"5.6 L/100km",
+   puertas:5, pasajeros:4, maletero:"175 L",
+   desc:"Compacto urbano ideal para la ciudad: chico por fuera, sorprendentemente espacioso por dentro. El punto de entrada más accesible a nuestro catálogo.",
+   equip:["Aire acondicionado","Bluetooth para llamadas","Airbags frontales","ABS","Dirección asistida eléctrica","Radio USB / AUX"]}
+];
+/* ================= UTILIDADES ================= */
+const fmt = n => "$" + n.toLocaleString("es-ES");
+const fmtKm = n => n.toLocaleString("es-ES") + " km";
+function shade(hex, p){
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n>>16)&255, g = (n>>8)&255, b = n&255;
+  const t = p < 0 ? 0 : 255, f = Math.abs(p)/100;
+  r = Math.round(r + (t-r)*f); g = Math.round(g + (t-g)*f); b = Math.round(b + (t-b)*f);
+  return `rgb(${r},${g},${b})`;
+}
+/* ================= SVG DE LOS AUTOS ================= */
+function wheel(cx){
+  let s = "";
+  for(let i=0;i<5;i++){
+    const a = i*72*Math.PI/180;
+    s += `<line x1="${cx}" y1="170" x2="${(cx+13*Math.cos(a)).toFixed(1)}" y2="${(170+13*Math.sin(a)).toFixed(1)}" stroke="#64748b" stroke-width="3"/>`;
+  }
+  return `<circle cx="${cx}" cy="170" r="30" fill="#1e293b"/><circle cx="${cx}" cy="170" r="17" fill="#cbd5e1"/>${s}<circle cx="${cx}" cy="170" r="6" fill="#475569"/>`;
+}
+function svgSide(c){
+  const col = c.color, dark = shade(col,-28), win = "#cfe8ff";
+  let cabin = "";
+  switch(c.tipo){
+    case "SUV":
+      cabin = `<path d="M78,118 L84,64 Q86,56 98,56 L298,56 Q314,56 322,68 L346,118 Z" fill="${col}"/>
+        <path d="M98,112 L102,70 L172,70 L172,112 Z" fill="${win}"/>
+        <rect x="182" y="70" width="82" height="42" fill="${win}"/>
+        <path d="M274,70 L296,70 Q306,74 312,112 L274,112 Z" fill="${win}"/>`;
+      break;
+    case "Pickup":
+      cabin = `<path d="M96,118 L102,68 Q104,60 114,60 L196,60 Q208,60 214,70 L228,118 Z" fill="${col}"/>
+        <path d="M112,112 L116,72 L190,72 L204,112 Z" fill="${win}"/>
+        <rect x="236" y="94" width="148" height="26" rx="7" fill="${col}"/>
+        <rect x="244" y="88" width="134" height="8" rx="4" fill="${dark}"/>`;
+      break;
+    case "Hatchback":
+      cabin = `<path d="M108,118 Q114,72 158,66 L246,66 Q290,70 316,118 Z" fill="${col}"/>
+        <path d="M124,112 Q130,82 162,76 L204,76 L204,112 Z" fill="${win}"/>
+        <path d="M214,76 L250,76 Q282,82 300,112 L214,112 Z" fill="${win}"/>`;
+      break;
+    case "Deportivo":
+      cabin = `<path d="M118,118 Q140,86 200,82 L262,82 Q312,86 338,118 Z" fill="${col}"/>
+        <path d="M136,112 Q152,92 200,88 L204,88 L204,112 Z" fill="${win}"/>
+        <path d="M214,88 L256,88 Q300,92 318,112 L214,112 Z" fill="${win}"/>`;
+      break;
+    default: /* Sedán */
+      cabin = `<path d="M92,118 Q98,72 150,66 L252,66 Q302,70 332,118 Z" fill="${col}"/>
+        <path d="M112,112 Q118,82 155,76 L204,76 L204,112 Z" fill="${win}"/>
+        <path d="M214,76 L260,76 Q298,82 316,112 L214,112 Z" fill="${win}"/>`;
+  }
+  return `<svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="210" cy="198" rx="185" ry="9" fill="#0f172a" opacity=".08"/>
+    <path d="M28,150 Q28,116 62,112 L358,112 Q392,116 392,150 L392,158 Q392,168 380,168 L40,168 Q28,168 28,158 Z" fill="${col}" stroke="${dark}" stroke-width="2"/>
+    ${cabin}
+    <ellipse cx="376" cy="127" rx="11" ry="6" fill="#fde68a"/>
+    <ellipse cx="36" cy="127" rx="9" ry="6" fill="#f87171"/>
+    <line x1="212" y1="120" x2="212" y2="164" stroke="${dark}" stroke-width="2" opacity=".5"/>
+    <rect x="182" y="124" width="18" height="4" rx="2" fill="${dark}" opacity=".8"/>
+    <rect x="226" y="124" width="18" height="4" rx="2" fill="${dark}" opacity=".8"/>
+    <rect x="46" y="156" width="328" height="6" fill="#000" opacity=".07"/>
+    ${wheel(110)} ${wheel(310)}
+  </svg>`;
+}
+function svgFront(c){
+  const col = c.color, dark = shade(col,-28), win = "#cfe8ff";
+  const tall = (c.tipo === "SUV" || c.tipo === "Pickup");
+  const tY = tall ? 24 : 34;
+  return `<svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="212" rx="115" ry="9" fill="#0f172a" opacity=".08"/>
+    <rect x="46" y="170" width="46" height="32" rx="10" fill="#1e293b"/>
+    <rect x="208" y="170" width="46" height="32" rx="10" fill="#1e293b"/>
+    <path d="M70,86 L80,${tY+8} Q82,${tY} 94,${tY} L206,${tY} Q218,${tY} 220,${tY+8} L230,86 Z" fill="${col}" stroke="${dark}" stroke-width="2"/>
+    <path d="M86,80 L92,${tY+16} Q93,${tY+10} 102,${tY+10} L198,${tY+10} Q207,${tY+10} 208,${tY+16} L214,80 Z" fill="${win}"/>
+    <rect x="38" y="80" width="224" height="96" rx="24" fill="${col}" stroke="${dark}" stroke-width="2"/>
+    <rect x="52" y="102" width="42" height="15" rx="7" fill="#fde68a"/>
+    <rect x="206" y="102" width="42" height="15" rx="7" fill="#fde68a"/>
+    <rect x="112" y="104" width="76" height="20" rx="8" fill="#334155"/>
+    <line x1="131" y1="106" x2="131" y2="122" stroke="#475569" stroke-width="3"/>
+    <line x1="150" y1="106" x2="150" y2="122" stroke="#475569" stroke-width="3"/>
+    <line x1="169" y1="106" x2="169" y2="122" stroke="#475569" stroke-width="3"/>
+    <rect x="44" y="140" width="212" height="26" rx="12" fill="${dark}"/>
+    <rect x="126" y="144" width="48" height="17" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+    <rect x="26" y="88" width="14" height="11" rx="3" fill="${dark}"/>
+    <rect x="260" y="88" width="14" height="11" rx="3" fill="${dark}"/>
+  </svg>`;
+}
+function svgRear(c){
+  const col = c.color, dark = shade(col,-28), win = "#cfe8ff";
+  const tall = (c.tipo === "SUV" || c.tipo === "Pickup");
+  const tY = tall ? 24 : 34;
+  return `<svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="150" cy="212" rx="115" ry="9" fill="#0f172a" opacity=".08"/>
+    <rect x="46" y="170" width="46" height="32" rx="10" fill="#1e293b"/>
+    <rect x="208" y="170" width="46" height="32" rx="10" fill="#1e293b"/>
+    <path d="M70,86 L80,${tY+8} Q82,${tY} 94,${tY} L206,${tY} Q218,${tY} 220,${tY+8} L230,86 Z" fill="${col}" stroke="${dark}" stroke-width="2"/>
+    <path d="M86,80 L92,${tY+16} Q93,${tY+10} 102,${tY+10} L198,${tY+10} Q207,${tY+10} 208,${tY+16} L214,80 Z" fill="${win}"/>
+    <rect x="38" y="80" width="224" height="96" rx="24" fill="${col}" stroke="${dark}" stroke-width="2"/>
+    <rect x="52" y="100" width="42" height="16" rx="6" fill="#ef4444"/>
+    <rect x="206" y="100" width="42" height="16" rx="6" fill="#ef4444"/>
+    <line x1="60" y1="128" x2="240" y2="128" stroke="${dark}" stroke-width="2" opacity=".4"/>
+    <rect x="126" y="134" width="48" height="17" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+    <rect x="44" y="152" width="212" height="24" rx="12" fill="${dark}"/>
+    <rect x="228" y="180" width="22" height="8" rx="4" fill="#64748b"/>
+    <rect x="26" y="88" width="14" height="11" rx="3" fill="${dark}"/>
+    <rect x="260" y="88" width="14" height="11" rx="3" fill="${dark}"/>
+  </svg>`;
+}
+function svgInterior(c){
+  return `<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg">
+    <rect width="420" height="230" fill="#273449"/>
+    <path d="M30,26 L390,26 L346,96 L74,96 Z" fill="#bfe3ff"/>
+    <path d="M120,30 L200,30 L170,92 L110,92 Z" fill="#ffffff" opacity=".14"/>
+    <path d="M20,96 Q210,78 400,96 L400,132 L20,132 Z" fill="#334155"/>
+    <rect x="52" y="104" width="34" height="10" rx="5" fill="#1e293b"/>
+    <rect x="196" y="102" width="34" height="10" rx="5" fill="#1e293b"/>
+    <rect x="248" y="100" width="76" height="26" rx="5" fill="#0ea5e9" opacity=".85"/>
+    <circle cx="132" cy="152" r="36" fill="none" stroke="#0f172a" stroke-width="11"/>
+    <circle cx="132" cy="152" r="9" fill="#0f172a"/>
+    <path d="M132 163 L132 188 M121 148 L98 145 M143 148 L166 145" stroke="#0f172a" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <rect x="196" y="150" width="10" height="26" rx="4" fill="#0f172a"/>
+    <rect x="60" y="176" width="120" height="54" rx="16" fill="#475569"/>
+    <rect x="88" y="160" width="60" height="22" rx="10" fill="#475569"/>
+    <rect x="240" y="176" width="120" height="54" rx="16" fill="#475569"/>
+    <rect x="268" y="160" width="60" height="22" rx="10" fill="#475569"/>
+  </svg>`;
+}
+/* ================= CATÁLOGO ================= */
+const state = {q:"", marca:"", tipo:"", anio:"", comb:"", max:70000, orden:"rel"};
+function renderGrid(){
+  let list = CARS.filter(c => {
+    if(state.marca && c.marca !== state.marca) return false;
+    if(state.tipo  && c.tipo  !== state.tipo)  return false;
+    if(state.anio  && String(c.anio) !== state.anio) return false;
+    if(state.comb  && c.combustible !== state.comb) return false;
+    if(c.precio > state.max) return false;
+    if(state.q){
+      const t = `${c.marca} ${c.modelo} ${c.anio} ${c.tipo} ${c.desc}`.toLowerCase();
+      if(!t.includes(state.q)) return false;
+    }
+    return true;
+  });
+  switch(state.orden){
+    case "precio-asc":  list.sort((a,b)=>a.precio-b.precio); break;
+    case "precio-desc": list.sort((a,b)=>b.precio-a.precio); break;
+    case "anio-desc":   list.sort((a,b)=>b.anio-a.anio); break;
+    case "km-asc":      list.sort((a,b)=>a.km-b.km); break;
+  }
+  document.getElementById("count").textContent =
+    list.length === CARS.length
+      ? `${CARS.length} vehículos en stock`
+      : `${list.length} de ${CARS.length} vehículos`;
+  document.getElementById("grid").innerHTML = list.map(cardHTML).join("");
+  document.getElementById("empty").hidden = list.length > 0;
+}
+function cardHTML(c){
+  return `<article class="card" onclick="openCar(${c.id})">
+    <div class="card-img"><span class="badge">${c.tipo}</span>${svgSide(c)}</div>
+    <div class="card-body">
+      <h3>${c.marca} ${c.modelo} <span class="year">· ${c.anio}</span></h3>
+      <div class="meta">${fmtKm(c.km)} · ${c.combustible} · ${c.trans}</div>
+      <div class="card-foot"><span class="prc">${fmt(c.precio)}</span><span class="link">Ver detalles →</span></div>
+    </div>
+  </article>`;
+}
+function limpiar(){
+  state.q=""; state.marca=""; state.tipo=""; state.anio=""; state.comb=""; state.max=70000; state.orden="rel";
+  document.getElementById("q").value = "";
+  document.getElementById("fMarca").value = "";
+  document.getElementById("fTipo").value = "";
+  document.getElementById("fAnio").value = "";
+  document.getElementById("fComb").value = "";
+  document.getElementById("fPrecio").value = 70000;
+  document.getElementById("precioOut").textContent = "Sin límite";
+  document.getElementById("fOrden").value = "rel";
+  renderGrid();
+}
+/* ================= DETALLE ================= */
+let cur = null, gal = [];
+function openCar(id){
+  cur = CARS.find(x => x.id === id);
+  gal = [
+    {l:"Lateral",  s:svgSide(cur)},
+    {l:"Frontal",  s:svgFront(cur)},
+    {l:"Trasera",  s:svgRear(cur)},
+    {l:"Interior", s:svgInterior(cur)}
+  ];
+  document.getElementById("catalogo").hidden = true;
+  document.getElementById("detalle").hidden = false;
+  document.getElementById("carInfo").innerHTML = `
+    <div class="badges">
+      <span class="pill pill-a">${cur.tipo}</span>
+      <span class="pill">Año ${cur.anio}</span>
+      <span class="pill">${cur.combustible}</span>
+    </div>
+    <h1>${cur.marca} ${cur.modelo}</h1>
+    <div class="big-price">${fmt(cur.precio)}</div>
+    <div class="fin">Financiado en 60 cuotas desde <b>${fmt(Math.round(cur.precio/60))}/mes</b>*</div>
+    <div class="quick">
+      <div>Kilometraje<b>${fmtKm(cur.km)}</b></div>
+      <div>Transmisión<b>${cur.trans}</b></div>
+      <div>Tracción<b>${cur.traccion}</b></div>
+      <div>Puertas<b>${cur.puertas}</b></div>
+    </div>
+    <p class="desc">${cur.desc}</p>
+    <h4>Especificaciones</h4>
+    <div class="specs">
+      <div class="spec"><span>Motor</span><b>${cur.motor}</b></div>
+      <div class="spec"><span>Potencia</span><b>${cur.potencia}</b></div>
+      <div class="spec"><span>Torque</span><b>${cur.torque}</b></div>
+      <div class="spec"><span>Aceleración 0-100</span><b>${cur.acel}</b></div>
+      <div class="spec"><span>Consumo</span><b>${cur.consumo}</b></div>
+      <div class="spec"><span>Maletero / Caja</span><b>${cur.maletero}</b></div>
+      <div class="spec"><span>Pasajeros</span><b>${cur.pasajeros}</b></div>
+      <div class="spec"><span>Color</span><b>${cur.nombreColor}</b></div>
+    </div>
+    <h4>Equipamiento destacado</h4>
+    <div class="chips">${cur.equip.map(e=>`<span class="chip">${e}</span>`).join("")}</div>
+    <div class="cta">
+      <button class="btn btn-primary" onclick="toast('¡Listo! Te contactaremos para coordinar la prueba de manejo del ${cur.marca} ${cur.modelo}.')">Agendar prueba de manejo</button>
+      <button class="btn btn-ghost" onclick="toast('Un asesor te atenderá en breve. También podés llamarnos al (011) 4555-0199.')">Hablar con un asesor</button>
+    </div>
+    <p class="note">*Cuota estimada con 30% de entrega inicial en 60 meses, sujeta a aprobación crediticia. Fotos ilustrativas.</p>`;
+  setView(0);
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function setView(i){
+  const m = document.getElementById("mainImg");
+  m.innerHTML = gal[i].s;
+  m.style.background = `radial-gradient(circle at 50% 35%, ${cur.color}26, #f1f5f9 78%)`;
+  document.getElementById("thumbs").innerHTML = gal.map((g,j)=>
+    `<button class="thumb ${j===i?"active":""}" onclick="setView(${j})">${g.s}<span>${g.l}</span></button>`
+  ).join("");
+}
+function volver(){
+  document.getElementById("detalle").hidden = true;
+  document.getElementById("catalogo").hidden = false;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+/* ================= TOAST ================= */
+let tTimer;
+function toast(m){
+  const t = document.getElementById("toast");
+  t.textContent = m;
+  t.classList.add("show");
+  clearTimeout(tTimer);
+  tTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+/* ================= INIT ================= */
+(function init(){
+  const uniq = (arr) => [...new Set(arr)];
+  const fMarca = document.getElementById("fMarca");
+  uniq(CARS.map(c=>c.marca)).sort().forEach(m=>fMarca.insertAdjacentHTML("beforeend",`<option value="${m}">${m}</option>`));
+  const fTipo = document.getElementById("fTipo");
+  uniq(CARS.map(c=>c.tipo)).forEach(t=>fTipo.insertAdjacentHTML("beforeend",`<option value="${t}">${t}</option>`));
+  const fAnio = document.getElementById("fAnio");
+  uniq(CARS.map(c=>c.anio)).sort((a,b)=>b-a).forEach(a=>fAnio.insertAdjacentHTML("beforeend",`<option value="${a}">${a}</option>`));
+  const fComb = document.getElementById("fComb");
+  uniq(CARS.map(c=>c.combustible)).forEach(cb=>fComb.insertAdjacentHTML("beforeend",`<option value="${cb}">${cb}</option>`));
+  document.getElementById("q").addEventListener("input", e=>{state.q=e.target.value; renderGrid();});
+  fMarca.addEventListener("change", e=>{state.marca=e.target.value; renderGrid();});
+  fTipo.addEventListener("change", e=>{state.tipo=e.target.value; renderGrid();});
+  fAnio.addEventListener("change", e=>{state.anio=e.target.value; renderGrid();});
+  fComb.addEventListener("change", e=>{state.comb=e.target.value; renderGrid();});
+  document.getElementById("fOrden").addEventListener("change", e=>{state.orden=e.target.value; renderGrid();});
+  const rango = document.getElementById("fPrecio");
+  rango.addEventListener("input", e=>{
+    state.max = +e.target.value;
+    document.getElementById("precioOut").textContent =
+      state.max >= 70000 ? "Sin límite" : "Hasta " + fmt(state.max);
+    renderGrid();
+  });
+  document.getElementById("clearBtn").addEventListener("click", limpiar);
+  document.addEventListener("keydown", e=>{
+    if(e.key === "Escape" && !document.getElementById("detalle").hidden) volver();
+  });
+  renderGrid();
+})();
+</script>
+</body>
+</html>
