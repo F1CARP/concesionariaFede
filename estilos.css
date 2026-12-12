@@ -217,7 +217,7 @@ main {
   margin-bottom: 24px;
 }
 .logotipos img {
-  width:100px;
+  width:80%;
   height:80px;
   object-fit:cover;
   display:block;
