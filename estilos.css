@@ -212,9 +212,11 @@ main {
   padding: 40px;
 }
 .logotipos{
+  background-color: #1a252f;
   width: 100%;
   max-width:1900px;
   margin-bottom: 24px;
+  justify-content: center;
 }
 .logotipos img {
   width:80%;
