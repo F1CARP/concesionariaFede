@@ -52,7 +52,7 @@ const autos = [
     modelo: "CARP",
     anio: 2026,
     kilometros: "10.000 km",
-    combustible: "gas","nafta",
+    combustible: "gas",
     transmision: "manual",
     color: "azul",
     descripcion: "auto usado para llevar a la seleccion argentina.",
