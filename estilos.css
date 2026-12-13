@@ -227,3 +227,33 @@ main {
   object-fit:cover;
   display:block;
 }
+.buscador-contenedor {
+  display: flex;
+  flex-wrap: wrap; /* Permite que bajen de línea en pantallas chicas */
+  gap: 10px;
+  justify-content: center;
+  padding: 15px;
+}
+
+.buscador-contenedor input,
+.buscador-contenedor select,
+.buscador-contenedor button {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.buscador-contenedor button {
+  background-color: #d32f2f; /* Rojo estilo deportivo/concesionaria */
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.buscador-contenedor button:hover {
+  background-color: #b71c1c;
+}
+
