@@ -51,16 +51,17 @@ main {
 
 .tarjeta-auto {
   background: white;
-  border-radius: 10px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.16), 0 3px 8px rgba(0,0,0,0.1);
+  border: 1px solid rgba(0,0,0,0.06);
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .tarjeta-auto:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+  box-shadow: 0 16px 32px rgba(0,0,0,0.22), 0 5px 12px rgba(0,0,0,0.12);
 }
 
 .tarjeta-auto img {
@@ -264,4 +265,23 @@ main {
   margin-top:40px;
   width:100%;
   box-sizing:border-box;
+}
+.botonTarjeta{
+  margin-top: 12px;
+  width:100%;
+  padding: 10px 14px;
+  background-color: #c62828;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.botonTarjeta:hover {
+  background-color: #a31d1d;
+}
+.botonTarjeta:active {
+  transform: scale(0.98);
 }
