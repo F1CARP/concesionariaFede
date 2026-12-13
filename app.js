@@ -31,6 +31,21 @@ const autos = [
       "https://acdn-us.mitiendanube.com/stores/003/008/229/products/diseno-sin-titulo-2025-12-15t190443-052-27246d2fd3f95aba2c17658363493104-1024-1024.webp",
       "https://images.unsplash.com/photo-1654442596102-bd84e56bcc2c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     ]
+  },
+  {
+    marca: "Ferrary",
+    modelo: "F1MB",
+    anio: 2027,
+    kilometros: "0 km",
+    combustible: "Nafta",
+    transmision: "Automática CVT",
+    color: "rojo y blanco",
+    descripcion: "regalado por conductor de formula 1",
+    fotos: [
+      "https://m.media-amazon.com/images/I/61IvNh-iOeL._AC_UF350,350_QL80_.jpg",
+      "https://acdn-us.mitiendanube.com/stores/003/008/229/products/diseno-sin-titulo-2025-12-15t190443-052-27246d2fd3f95aba2c17658363493104-1024-1024.webp",
+      "https://images.unsplash.com/photo-1654442596102-bd84e56bcc2c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    ]
   }
 ];
 // =========================================================================
