@@ -147,7 +147,7 @@ function mostrarCatalogo(lista) {
       <div class="tarjeta-info">
         <h3>${auto.marca} ${auto.modelo}</h3>
         <div class="subtitulo">${auto.anio} • ${auto.kilometros} • ${auto.combustible}</div>
-        <p>hola</p>
+        <button type="button" class="botonTarjeta">ver descripcion del auto</button>
       </div>
     `;
     contenedorCatalogo.appendChild(tarjeta);
