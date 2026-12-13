@@ -256,4 +256,12 @@ main {
 .buscador-contenedor button:hover {
   background-color: #b71c1c;
 }
-
+.pieDePagina{
+  background-color:#1e1e1e;
+  color:#ffffff;
+  text-aling:center;
+  padding:20px;
+  margin-top:40px;
+  width:100%;
+  box-sizing:border-box;
+}
