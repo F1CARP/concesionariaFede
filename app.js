@@ -33,18 +33,18 @@ const autos = [
     ]
   },
   {
-    marca: "Ferrary",
-    modelo: "F1MB",
-    anio: 2027,
+    marca: "bmw",
+    modelo: "serie 3",
+    anio: 2026,
     kilometros: "0 km",
     combustible: "Nafta",
     transmision: "Automática CVT",
-    color: "rojo y blanco",
-    descripcion: "regalado por conductor de formula 1",
+    color: "gris",
+    descripcion: " ",
     fotos: [
-      "https://m.media-amazon.com/images/I/61IvNh-iOeL._AC_UF350,350_QL80_.jpg",
-      "https://acdn-us.mitiendanube.com/stores/003/008/229/products/diseno-sin-titulo-2025-12-15t190443-052-27246d2fd3f95aba2c17658363493104-1024-1024.webp",
-      "https://images.unsplash.com/photo-1654442596102-bd84e56bcc2c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRycpqGnHRH0FWqTRq78k0lbaIgOb23NSTHRmrvGOl_9NtjovPR-KiwU5o&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRarzNKrl-RpzWa-nmdI-0zqu3cBtVaU46tnFRASjh0HXhg87nKepN6-CQ&s=10",
+      "https://assets.motordil.com/cdn-cgi/image/width=1920,quality=75,format=auto/compressed/6b1df197646e58b5f2663a94/6c6bcf54-5498-4360-a0b3-101ca7e83b85"
     ]
   }
 ];
