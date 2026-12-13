@@ -37,7 +37,33 @@ const autos = [
 
 const contenedorCatalogo = document.getElementById("catalogo");
 const vistaDetalle = document.getElementById("vista-detalle");
+
+// Elementos de los filtros
 const inputBuscador = document.getElementById("buscador");
+const selectMarca = document.getElementById("filtro-marca");
+const selectAnio = document.getElementById("filtro-anio");
+const selectCombustible = document.getElementById("filtro-combustible");
+const selectTransmision = document.getElementById("filtro-transmision");
+const btnLimpiar = document.getElementById("btn-limpiar");
+
+// Carga automáticamente las Marcas y Años que existen en tu lista de autos
+function cargarOpcionesFiltros() {
+  const marcasUnicas = [...new Set(autos.map(auto => auto.marca))];
+  marcasUnicas.forEach(marca => {
+    const opcion = document.createElement("option");
+    opcion.value = marca;
+    opcion.textContent = marca;
+    selectMarca.appendChild(opcion);
+  });
+
+  const aniosUnicos = [...new Set(autos.map(auto => auto.anio))].sort((a, b) => b - a);
+  aniosUnicos.forEach(anio => {
+    const opcion = document.createElement("option");
+    opcion.value = anio;
+    opcion.textContent = anio;
+    selectAnio.appendChild(opcion);
+  });
+}
 
 // Muestra las tarjetas en la pantalla principal
 function mostrarCatalogo(lista) {
@@ -70,7 +96,6 @@ function abrirDetalle(indice) {
   document.getElementById("detalle-titulo").textContent = `${auto.marca} ${auto.modelo} (${auto.anio})`;
   document.getElementById("detalle-descripcion").textContent = auto.descripcion;
 
-  // Cargar especificaciones
   document.getElementById("detalle-specs").innerHTML = `
     <li><span>Año:</span> <span>${auto.anio}</span></li>
     <li><span>Kilometraje:</span> <span>${auto.kilometros}</span></li>
@@ -79,7 +104,6 @@ function abrirDetalle(indice) {
     <li><span>Color:</span> <span>${auto.color}</span></li>
   `;
 
-  // Cargar foto principal y miniaturas
   const fotoGrande = document.getElementById("detalle-foto-grande");
   const contenedorMiniaturas = document.getElementById("detalle-miniaturas");
   fotoGrande.src = auto.fotos[0];
@@ -108,19 +132,51 @@ function cerrarDetalle() {
   contenedorCatalogo.style.display = "grid";
 }
 
-// Filtro en tiempo real
-inputBuscador.addEventListener("input", (e) => {
-  const texto = e.target.value.toLowerCase();
+// Filtro combinado en tiempo real
+function filtrarAutos() {
+  const texto = inputBuscador.value.toLowerCase();
+  const marca = selectMarca.value;
+  const anio = selectAnio.value;
+  const combustible = selectCombustible.value.toLowerCase();
+  const transmision = selectTransmision.value.toLowerCase();
+
   cerrarDetalle();
-  const filtrados = autos.filter(auto =>
-    auto.marca.toLowerCase().includes(texto) ||
-    auto.modelo.toLowerCase().includes(texto) ||
-    auto.anio.toString().includes(texto) ||
-    auto.combustible.toLowerCase().includes(texto) ||
-    auto.color.toLowerCase().includes(texto)
-  );
+
+  const filtrados = autos.filter(auto => {
+    const coincideTexto = 
+      auto.marca.toLowerCase().includes(texto) ||
+      auto.modelo.toLowerCase().includes(texto) ||
+      auto.color.toLowerCase().includes(texto);
+
+    const coincideMarca = marca === "" || auto.marca === marca;
+    const coincideAnio = anio === "" || auto.anio.toString() === anio;
+    const coincideCombustible = combustible === "" || auto.combustible.toLowerCase().includes(combustible);
+    const coincideTransmision = transmision === "" || auto.transmision.toLowerCase().includes(transmision);
+
+    return coincideTexto && coincideMarca && coincideAnio && coincideCombustible && coincideTransmision;
+  });
+
   mostrarCatalogo(filtrados);
+}
+
+// Eventos de escucha para todos los filtros
+inputBuscador.addEventListener("input", filtrarAutos);
+selectMarca.addEventListener("change", filtrarAutos);
+selectAnio.addEventListener("change", filtrarAutos);
+selectCombustible.addEventListener("change", filtrarAutos);
+selectTransmision.addEventListener("change", filtrarAutos);
+
+// Botón limpiar
+btnLimpiar.addEventListener("click", () => {
+  inputBuscador.value = "";
+  selectMarca.value = "";
+  selectAnio.value = "";
+  selectCombustible.value = "";
+  selectTransmision.value = "";
+  filtrarAutos();
 });
 
 // Iniciar página
+cargarOpcionesFiltros();
 mostrarCatalogo(autos);
+
