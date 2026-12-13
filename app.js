@@ -47,21 +47,54 @@ const selectTransmision = document.getElementById("filtro-transmision");
 const btnLimpiar = document.getElementById("btn-limpiar");
 
 // Carga automáticamente las Marcas y Años que existen en tu lista de autos
+// Función auxiliar para evitar duplicados por mayúsculas o espacios
+function obtenerUnicos(listaAutos, propiedad) {
+  const mapaUnicos = new Map();
+
+  listaAutos.forEach(auto => {
+    const valorOriginal = auto[propiedad].toString().trim();
+    const claveNormalizada = valorOriginal.toLowerCase();
+
+    if (!mapaUnicos.has(claveNormalizada)) {
+      mapaUnicos.set(claveNormalizada, valorOriginal);
+    }
+  });
+
+  return Array.from(mapaUnicos.values());
+}
+
+// Carga automáticamente Marca, Año, Combustible y Transmisión sin repetir
 function cargarOpcionesFiltros() {
-  const marcasUnicas = [...new Set(autos.map(auto => auto.marca))];
-  marcasUnicas.forEach(marca => {
+  const marcas = obtenerUnicos(autos, "marca").sort();
+  marcas.forEach(marca => {
     const opcion = document.createElement("option");
-    opcion.value = marca;
+    opcion.value = marca.toLowerCase();
     opcion.textContent = marca;
     selectMarca.appendChild(opcion);
   });
 
-  const aniosUnicos = [...new Set(autos.map(auto => auto.anio))].sort((a, b) => b - a);
-  aniosUnicos.forEach(anio => {
+  const anios = obtenerUnicos(autos, "anio").sort((a, b) => b - a);
+  anios.forEach(anio => {
     const opcion = document.createElement("option");
     opcion.value = anio;
     opcion.textContent = anio;
     selectAnio.appendChild(opcion);
+  });
+
+  const combustibles = obtenerUnicos(autos, "combustible").sort();
+  combustibles.forEach(comb => {
+    const opcion = document.createElement("option");
+    opcion.value = comb.toLowerCase();
+    opcion.textContent = comb;
+    selectCombustible.appendChild(opcion);
+  });
+
+  const transmisiones = obtenerUnicos(autos, "transmision").sort();
+  transmisiones.forEach(trans => {
+    const opcion = document.createElement("option");
+    opcion.value = trans.toLowerCase();
+    opcion.textContent = trans;
+    selectTransmision.appendChild(opcion);
   });
 }
 
@@ -134,11 +167,11 @@ function cerrarDetalle() {
 
 // Filtro combinado en tiempo real
 function filtrarAutos() {
-  const texto = inputBuscador.value.toLowerCase();
+  const texto = inputBuscador.value.toLowerCase().trim();
   const marca = selectMarca.value;
   const anio = selectAnio.value;
-  const combustible = selectCombustible.value.toLowerCase();
-  const transmision = selectTransmision.value.toLowerCase();
+  const combustible = selectCombustible.value;
+  const transmision = selectTransmision.value;
 
   cerrarDetalle();
 
@@ -148,16 +181,17 @@ function filtrarAutos() {
       auto.modelo.toLowerCase().includes(texto) ||
       auto.color.toLowerCase().includes(texto);
 
-    const coincideMarca = marca === "" || auto.marca === marca;
-    const coincideAnio = anio === "" || auto.anio.toString() === anio;
-    const coincideCombustible = combustible === "" || auto.combustible.toLowerCase().includes(combustible);
-    const coincideTransmision = transmision === "" || auto.transmision.toLowerCase().includes(transmision);
+    const coincideMarca = marca === "" || auto.marca.trim().toLowerCase() === marca;
+    const coincideAnio = anio === "" || auto.anio.toString().trim() === anio;
+    const coincideCombustible = combustible === "" || auto.combustible.trim().toLowerCase() === combustible;
+    const coincideTransmision = transmision === "" || auto.transmision.trim().toLowerCase() === transmision;
 
     return coincideTexto && coincideMarca && coincideAnio && coincideCombustible && coincideTransmision;
   });
 
   mostrarCatalogo(filtrados);
 }
+
 
 // Eventos de escucha para todos los filtros
 inputBuscador.addEventListener("input", filtrarAutos);
