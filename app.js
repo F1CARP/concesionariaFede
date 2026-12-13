@@ -46,6 +46,21 @@ const autos = [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRarzNKrl-RpzWa-nmdI-0zqu3cBtVaU46tnFRASjh0HXhg87nKepN6-CQ&s=10",
       "https://assets.motordil.com/cdn-cgi/image/width=1920,quality=75,format=auto/compressed/6b1df197646e58b5f2663a94/6c6bcf54-5498-4360-a0b3-101ca7e83b85"
     ]
+  },
+  {
+    marca: "F1MB",
+    modelo: "CARP",
+    anio: 2026,
+    kilometros: "10.000 km",
+    combustible: "gas","nafta",
+    transmision: "manual",
+    color: "azul",
+    descripcion: "auto usado para llevar a la seleccion argentina.",
+    fotos: [
+      "https://media.istockphoto.com/id/498316477/es/foto/blue-coche-deportivo-de-lujo.jpg?s=612x612&w=0&k=20&c=4Wzn4cplvMr6PXvkkLxYFA62TKXk_5I5skGSP-aWTk0=",
+      "https://http2.mlstatic.com/D_NQ_NP_688397-MLA121368255575_112026-O.webp",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT37acjPSmx74eHLB1Q-1FXXQz8IalBC88cmwZKp7RyENQaZI3vw9iRXK4&s=10"
+    ]
   }
 ];
 // =========================================================================
