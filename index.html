@@ -10,11 +10,50 @@
  <div class="logotipos">
       <img src="https://www.lanacion.com.ar/resizer/v2/ferrar-KD6FAT7PNVFMLJMY5Y3ALXU33U.jpg?auth=1a16a5d8a8a4d02872ec0a3e8559556b71efb22e63113384dea1fc169a545a98&width=1200&height=675&quality=70&smart=true" alt="logo concencionaria">
     </div>
-  <header>
+    <header>
     <div class="buscador-contenedor">
-      <input type="text" id="buscador" placeholder="Buscar por marca, modelo, año, color o combustible...">
+      <!-- Buscador libre (para modelo o palabras clave) -->
+      <input type="text" id="buscador" placeholder="Buscar modelo...">
+
+      <!-- Filtro por Marca -->
+      <select id="filtro-marca">
+        <option value="">Todas las marcas</option>
+        <option value="Ferrari">Ferrari</option>
+        <option value="Ford">Ford</option>
+        <option value="Toyota">Toyota</option>
+        <!-- Agregá acá las marcas que tengas en tu app.js -->
+      </select>
+
+      <!-- Filtro por Año -->
+      <select id="filtro-anio">
+        <option value="">Todos los años</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <!-- Agregá más años -->
+      </select>
+
+      <!-- Filtro por Combustible -->
+      <select id="filtro-combustible">
+        <option value="">Combustible (Todos)</option>
+        <option value="Nafta">Nafta</option>
+        <option value="Diésel">Diésel</option>
+        <option value="Híbrido">Híbrido</option>
+        <option value="Eléctrico">Eléctrico</option>
+      </select>
+
+      <!-- Filtro por Transmisión -->
+      <select id="filtro-transmision">
+        <option value="">Caja (Todas)</option>
+        <option value="Automático">Automático</option>
+        <option value="Manual">Manual</option>
+      </select>
+
+      <!-- Botón opcional para reiniciar los filtros -->
+      <button id="btn-limpiar" type="button">Limpiar</button>
     </div>
   </header>
+
 
   <main>
     <!-- Pantalla 1: Catálogo de autos -->
