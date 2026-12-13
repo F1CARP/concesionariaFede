@@ -11,7 +11,7 @@ body {
 
 /* Barra superior y buscador */
 header {
-  background-color: #1a252f;
+  background-color: #9a252f;
   color: white;
   padding: 20px;
   text-align: center;
@@ -213,7 +213,7 @@ main {
 }
 .logotipos{
   display:flex;
-  background-color: #1a252f;
+  background-color: #9a252f;
   width: 100%;
   max-width:1900px;
   justify-content: center;
@@ -222,8 +222,8 @@ main {
 .logotipos img {
   width:80%;
   margin-top:30px;
-  margin-bottom:30px;
-  height:70px;
+  margin-bottom:20px;
+  height:90px;
   object-fit:cover;
   display:block;
 }
